@@ -11,6 +11,8 @@ services:
     - POSTGRES="postgres://postgres/urlshortener"
     links:
     - postgres
+    depends_on:
+    - postgres
   postgres:
     image: postgres
     environment:
