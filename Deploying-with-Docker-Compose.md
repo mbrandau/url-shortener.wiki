@@ -15,6 +15,8 @@ services:
     image: postgres
     environment:
     - POSTGRES_DB="urlshortener"
+    volumes:
+    - postgres:/var/lib/postgresql/data
 volumes:
   postgres: {}
 ```
