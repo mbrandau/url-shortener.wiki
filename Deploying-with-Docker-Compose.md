@@ -1,0 +1,21 @@
+# Deploying with Docker Compose
+
+```yaml
+version: '3'
+services:
+  app:
+    build: mbrandau/url-shortener
+    ports:
+    - 80:80
+    environment:
+    - POSTGRES="postgres://postgres/urlshortener"
+    links:
+    - postgres
+  postgres:
+    image: postgres
+    environment:
+    - POSTGRES_DB="urlshortener"
+volumes:
+  postgres: {}
+```
+
