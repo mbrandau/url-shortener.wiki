@@ -6,9 +6,9 @@ services:
   app:
     image: mbrandau/url-shortener
     ports:
-    - 80:80
+    - 8081:80
     environment:
-    - POSTGRES="postgres://postgres/urlshortener"
+      POSTGRES: postgres://urlshortener@postgres/urlshortener
     links:
     - postgres
     depends_on:
@@ -16,7 +16,7 @@ services:
   postgres:
     image: postgres
     environment:
-    - POSTGRES_DB="urlshortener"
+      POSTGRES_USER: urlshortener
     volumes:
     - postgres:/var/lib/postgresql/data
 volumes:
