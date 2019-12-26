@@ -4,7 +4,7 @@
 version: '3'
 services:
   app:
-    build: mbrandau/url-shortener
+    image: mbrandau/url-shortener
     ports:
     - 80:80
     environment:
