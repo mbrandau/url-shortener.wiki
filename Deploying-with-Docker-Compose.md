@@ -13,6 +13,8 @@ services:
     - postgres
     depends_on:
     - postgres
+    volumes:
+    - ./config.json:/usr/src/app/config.json
   postgres:
     image: postgres
     environment:
